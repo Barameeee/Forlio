@@ -30,9 +30,9 @@ GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages
 ตรวจ syntax ของ JavaScript ทั้งหน้าและ service worker; ทดสอบการเพิ่ม แก้ไข ลบ คำนวณงบ ค้นหา กรอง เปลี่ยนเดือน CSV, JSON และ layout ที่ 390 และ 1024 พิกเซลใน Chromium ด้วย storage จำลอง เนื่องจากระบบทดสอบบล็อกการนำทางไปเว็บไซต์ จึงยังไม่ได้ทดสอบ service worker, storage จริง, Safari/iOS/iPadOS หรือการติดตั้งบน Home Screen
 
 ## Cloud Sync V1.3 — การตั้งค่า
-1. สร้าง Supabase Project สำหรับ Folio และรัน `supabase/cloud-schema.sql` เพียงครั้งเดียวใน Project นั้น
-2. ตรวจสอบ RLS และสิทธิ์เฉพาะเจ้าของบัญชี รวมถึงการตั้งค่า Auth (Email provider, Site URL และอีเมลยืนยัน) ก่อนเปิดใช้ข้อมูลจริง
-3. ใน Folio → Cloud Sync ใช้ Project URL กับ publishable key (หรือ legacy anon key) เท่านั้น ห้ามใช้ secret/service_role key
+1. Project `folio-money` ถูกสร้างและใช้ schema `supabase/cloud-schema.sql` แล้ว ไม่ต้องรัน SQL ซ้ำ
+2. ตรวจสอบการตั้งค่า Auth ใน Supabase Dashboard (Email provider, Site URL และอีเมลยืนยัน) ให้ตรงกับ https://barameeee.github.io/Forlio/ ก่อนใช้งานจริง
+3. เปิด Folio → Cloud Sync (Project URL และ publishable key ตั้งไว้ในแอปแล้ว) ห้ามใช้ secret/service_role key
 4. สร้างบัญชีและยืนยันอีเมลตามที่ระบบกำหนด จากนั้นเข้าสู่บัญชีเดียวกันในทุกอุปกรณ์
 5. สำรอง JSON จากทุกอุปกรณ์ก่อนย้ายข้อมูล กดคัดลอกข้อมูล Local เดิมเข้าบัญชีโดยตั้งใจเพียงครั้งเดียวต่อชุดข้อมูล; รายการที่สร้างแยกเครื่องอาจมี ID ต่างกันแม้ดูเหมือนกัน ต้องตรวจรายการซ้ำด้วยตนเอง
 6. ตรวจยอดและสถานะซิงก์ก่อนเลิกใช้ข้อมูล Local; ไม่ลบต้นฉบับอัตโนมัติ
